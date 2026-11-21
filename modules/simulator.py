@@ -106,3 +106,27 @@ def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v"):
     plt.show()
 
     return None
+
+def plot_TimeSeries3D(data3D,Y1axis = "r",Y2axis = "v",Y3axis = "I"):
+
+    fig,ax = plt.subplots(3, 1, figsize=(18,9))
+
+    ax[0].plot(data3D[:,0], label=f'{Y1axis}(t)',color = "red")
+    ax[1].plot(data3D[:,1], label=f'{Y2axis}(t)',color = "green")
+    ax[2].plot(data3D[:,2], label=f'{Y3axis}(t)',color = "blue")
+
+    ax[0].set_xlabel('t')
+    ax[1].set_xlabel('t')
+    ax[2].set_xlabel('t')
+
+    ax[0].set_ylabel(Y1axis)
+    ax[1].set_ylabel(Y2axis)
+    ax[2].set_ylabel(Y3axis)
+
+    for i in range(3):
+        ax[i].legend(fontsize=20,loc = "upper left")
+
+    plt.tight_layout()
+    plt.show()
+
+    return None
