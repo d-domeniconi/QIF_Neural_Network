@@ -133,3 +133,86 @@ def plot_PhaseDiagram(PDdata):
     plt.show()
 
     return None
+
+def criar_conds_iniciais(func,param_linha,pf = "SelaNo", delta = 0.1):
+  vetores_pf, autovet_pf = vetor_pf_sela_no(func,param_linha)
+
+  if pf == "SelaNo":
+    v_pf = np.array([vetores_pf[1][0],vetores_pf[1][1]])
+    autovet = autovet_pf[1]
+
+  else:
+    v_pf = np.array([vetores_pf[0][0],vetores_pf[0][1]])
+    autovet = autovet_pf[0]
+
+  cond1 = v_pf + delta * autovet[0]
+  cond2 = v_pf - delta * autovet[0]
+  cond3 = v_pf + delta * autovet[1]
+  cond4 = v_pf - delta * autovet[1]
+  cond5 = v_pf + delta * autovet[0] + delta * autovet[1]
+  cond6 = v_pf - delta * autovet[0] - delta * autovet[1]
+  cond7 = v_pf + delta * autovet[0] - delta * autovet[1]
+  cond8 = v_pf - delta * autovet[0] + delta * autovet[1]
+
+  return v_pf, np.array([cond1,cond2,cond3,cond4,cond5,cond6,cond7,cond8])
+
+def vetor_pf_sela_no(func,param_linha):
+  delta = 0.001
+  int_chute = [0.001,2.8]
+  raizes = achar_raiz(func,int_chute, delta, param_linha)
+
+  vetores_pf = []
+  autovet = []
+  for raiz in raizes:
+    vetores_pf.append([raiz,-( 2 * np.pi * raiz )**(-1)])
+
+  for v in vetores_pf:
+    autovet.append(autovetores(v,param_linha))
+
+  return vetores_pf, autovet
+
+def autovetores(vetor_pf,param_linha, print = False):
+  autovals = autovalores(vetor_pf,param_linha) if autovalores(vetor_pf,param_linha) != 0 else (0,0)
+
+  if autovals == (0,0):
+    if print:
+      print('Não há autovalores reais')
+    return 0
+
+  else:
+    J = jacobian(vetor_pf,param_linha)
+
+    comp_r = J[0,1]
+    comp_v_1 = autovals[0] - J[0,0]
+    comp_v_2 = autovals[1] - J[0,0]
+
+    autovet1 = np.array([comp_r, comp_v_1])
+    autovet2 = np.array([comp_r, comp_v_2])
+
+    return autovet1, autovet2
+
+def autovalores(vetor_pf,param_lin, print =False):
+  J = jacobian(vetor_pf,param_lin)
+
+  if  ( np.trace(J) ) ** 2 - 4 * np.linalg.det(J) < 0:
+    if print:
+      print('Não há autovalores reais')
+    return 0
+
+  alfa = 0.5 * np.trace(J)
+  omega_linha = ( ( np.trace(J) ) ** 2 - 4 * np.linalg.det(J) ) ** 0.5
+
+  lambda1 = alfa + 0.5 * omega_linha
+  lambda2 = alfa - 0.5 * omega_linha
+
+  return lambda1, lambda2
+
+def jacobian(vetor_pf,param_lin, delta = 1.0):
+  j = np.zeros([2,2])
+
+  j[0,0] = 2 * vetor_pf[1]
+  j[0,1] = 2 * vetor_pf[0]
+  j[1,0] = param_lin[0] - 2 * vetor_pf[0] * np.pi ** 2
+  j[1,1] = 2 * vetor_pf[1]
+
+  return j * ( delta ) ** 0.5

@@ -61,7 +61,7 @@ def plot_TimeSeries_2D(data2D,X1axis = "r",X2axis = "v"):
 
 def get_InitGrid_2D(grid,points=7):
 
-  x = np.linspace(grid[0],grid[1],points)
+  x = np.geomspace(grid[0],grid[1],points)
   y = np.linspace(grid[2],grid[3],points)
 
   conds = []
@@ -73,32 +73,35 @@ def get_InitGrid_2D(grid,points=7):
 
 def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v"):
 
-    fig,ax = plt.subplots(1, 3, figsize=(20,5))
+    layout = [["A","C"],
+              ["B","C"]]
+
+    fig,ax = plt.subplot_mosaic(layout, figsize=(16,6))
 
     for i in range(len(FutureData)):
       tempo_passado = np.linspace(0,len(PastData[0]),PastData[i].shape[0])
       tempo_futuro = np.linspace(0,len(FutureData[0]),FutureData[i].shape[0])
 
-      ax[0].plot(-tempo_passado,PastData[i][:,0], label=X1axis,color='pink')
-      ax[0].plot(tempo_futuro,FutureData[i][:,0], label=X1axis,color='red')
+      ax["A"].plot(-tempo_passado,PastData[i][:,0], label=X1axis,color='pink')
+      ax["A"].plot(tempo_futuro,FutureData[i][:,0], label=X1axis,color='red')
 
-      ax[1].plot(-tempo_passado,PastData[i][:,1], label=X2axis,color='lightgreen')
-      ax[1].plot(tempo_futuro,FutureData[i][:,1], label=X2axis,color='green')
+      ax["B"].plot(-tempo_passado,PastData[i][:,1], label=X2axis,color='lightgreen')
+      ax["B"].plot(tempo_futuro,FutureData[i][:,1], label=X2axis,color='green')
 
-      ax[2].plot(PastData[i][:,0], PastData[i][:,1], label=f'{X2axis} por {X1axis} passado',color='lightblue')
-      ax[2].plot(FutureData[i][:,0], FutureData[i][:,1], label=f'{X2axis} por {X1axis} futuro',color='blue')
+      ax["C"].plot(PastData[i][:,0], PastData[i][:,1], label=f'{X2axis} por {X1axis} passado',color='lightblue')
+      ax["C"].plot(FutureData[i][:,0], FutureData[i][:,1], label=f'{X2axis} por {X1axis} futuro',color='blue')
 
-    ax[0].set_xlabel('dt(s)')
-    ax[1].set_xlabel('dt(s)')
-    ax[2].set_xlabel(X1axis)
+    ax["A"].set_xlabel('dt(s)')
+    ax["B"].set_xlabel('dt(s)')
+    ax["C"].set_xlabel(X1axis)
 
-    ax[0].set_ylabel(X1axis)
-    ax[1].set_ylabel(X2axis)
-    ax[2].set_ylabel(X2axis)
+    ax["A"].set_ylabel(X1axis)
+    ax["B"].set_ylabel(X2axis)
+    ax["C"].set_ylabel(X2axis)
     #plt.legend()
 
-    #ax[2].set_xlim(-2,5)  
-    #ax[2].set_ylim(-5,5.0)
+    ax["C"].set_xlim(-0.2,2.2)  
+    ax["C"].set_ylim(-2.2,2.6)
 
     plt.show()
 
