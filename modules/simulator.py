@@ -43,9 +43,9 @@ def plot_TimeSeries_2D(data2D,X1axis = "r",X2axis = "v"):
 
     fig,ax = plt.subplot_mosaic(layout, figsize=(16,6))
 
-    ax["A"].plot(data2D[:,0], label=f'{X1axis}')
-    ax["B"].plot(data2D[:,1], label=f'{X2axis}')
-    ax["C"].plot(data2D[:,0], data2D[:,1], label=f'{X2axis} por {X1axis}')
+    ax["A"].plot(data2D[:,0], label=f'{X1axis}', color = "red")
+    ax["B"].plot(data2D[:,1], label=f'{X2axis}', color = "green")
+    ax["C"].plot(data2D[:,0], data2D[:,1], label=f'{X2axis} por {X1axis}', color = "blue")
 
     ax["A"].set_xlabel('dt')
     ax["B"].set_xlabel('dt')
@@ -71,7 +71,7 @@ def get_InitGrid_2D(grid,points=7):
 
   return np.array(conds)
 
-def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v"):
+def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v",freelim = True, xint = [-0.2,2.2], yint = [-2.2,2.6]):
 
     layout = [["A","C"],
               ["B","C"]]
@@ -100,14 +100,15 @@ def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v"):
     ax["C"].set_ylabel(X2axis)
     #plt.legend()
 
-    ax["C"].set_xlim(-0.2,2.2)  
-    ax["C"].set_ylim(-2.2,2.6)
+    if not freelim:
+      ax["C"].set_xlim(*xint)  
+      ax["C"].set_ylim(*yint)
 
     plt.show()
 
     return None
 
-def plot_TimeSeries3D(data3D,Y1axis = "r",Y2axis = "v",Y3axis = "I"):
+def plot_TimeSeries_3D(data3D,Y1axis = "r",Y2axis = "v",Y3axis = "I"):
 
     fig,ax = plt.subplots(3, 1, figsize=(18,9))
 

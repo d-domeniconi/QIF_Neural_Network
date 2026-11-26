@@ -53,7 +53,7 @@ def vetor_montbrio_Idin(x, param,t):
 
   return vetor
 
-def I_seno(t,t0=10.0,tf=30.0):
+def I_seno(t,t0=10.0,tf=40.0):
   omega = np.pi/20
   if t == t0:
     return (3.0) * ( 10e3 * np.sin(omega * (t-t0) ) + omega * np.cos(omega * (t-t0)) )
@@ -62,7 +62,7 @@ def I_seno(t,t0=10.0,tf=30.0):
   else:
     return 0.0
 
-def I_theta(t, t0=10.0, tf=30.0):
+def I_theta(t, t0=10.0, tf=40.0):
   if t == t0:
     return 3.0e2
   elif t == tf:
@@ -79,3 +79,44 @@ def get_ParamIdyn(delta,eta,J,I):
   param.append(I)
 
   return param
+
+def vetor_montbrio_4D_linha(x_linha, param, t):
+  '''
+  x_linha[0] = r_ponto / raiz de delta : new mean firing rate
+  x_linha[1] = v_ponto / raiz de delta : new mean membrane potencial
+  x_linha[2] = I(t)/delta : new applied current
+  x_linha[3] = phi = omega * t
+
+  param[0] = delta
+  param[1] = mean eta
+  param[2] = mean coupling, J
+  param[3] = amplitude of the applied current, I0
+  param[4] = omega
+  '''
+
+  vetor = np.empty(4)
+
+  delta      = param[0]
+  eta_linha  = param[1] / delta
+  jota_linha = param[2] / ( delta ) ** 0.5
+  I0_linha   = param[3] / delta
+  omega      = param[4]
+
+  vetor[0] = ( (1/np.pi) + 2 * x_linha[0] * x_linha[1] ) * ( delta ) ** 0.5
+
+  vetor[1] = ( ( x_linha[1] ) ** 2 + eta_linha + x_linha[2] + jota_linha * x_linha[0] - ( np.pi * x_linha[0] ) ** 2 ) * ( delta ) ** 0.5
+
+  vetor[2] = I0_linha * omega * np.cos( x_linha[3] )
+
+  vetor[3] = omega
+
+  return vetor
+
+def get_Param_4D(delta,eta,J,I0,omega):
+    param = np.zeros(5)
+    param[0] = delta
+    param[1] = eta
+    param[2] = J
+    param[3] = I0
+    param[4] = omega
+    return param 
