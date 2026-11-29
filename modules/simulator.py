@@ -36,24 +36,32 @@ def get_InitCond(x):
 
   return np.array(x)
 
-def plot_TimeSeries_2D(data2D,X1axis = "r",X2axis = "v"):
+def plot_TimeSeries_2D(data2D,Y1axis = "r",Y2axis = "v", save=False):
 
     layout = [["A","C"],
               ["B","C"]]
 
     fig,ax = plt.subplot_mosaic(layout, figsize=(16,6))
 
-    ax["A"].plot(data2D[:,0], label=f'{X1axis}', color = "red")
-    ax["B"].plot(data2D[:,1], label=f'{X2axis}', color = "green")
-    ax["C"].plot(data2D[:,0], data2D[:,1], label=f'{X2axis} por {X1axis}', color = "blue")
+    ax["A"].plot(data2D[:,0], label=f'{Y1axis} as function of time', color = "red")
+    ax["B"].plot(data2D[:,1], label=f'{Y2axis} as function of time', color = "green")
+    ax["C"].plot(data2D[:,0], data2D[:,1], label=f'{Y2axis} por {Y1axis}', color = "blue")
 
-    ax["A"].set_xlabel('dt')
-    ax["B"].set_xlabel('dt')
-    ax["C"].set_xlabel(f'{X1axis}')
+    #ax["A"].set_xlabel('Time Step',fontsize = 20)
+    ax["B"].set_xlabel('Time Step',fontsize = 20)
+    ax["C"].set_xlabel(f'{Y1axis}',fontsize = 20)
 
-    ax["A"].set_ylabel(f'{X1axis}')
-    ax["B"].set_ylabel(f'{X2axis}')
-    ax["C"].set_ylabel(f'{X2axis}')
+    ax["A"].set_ylabel(f'{Y1axis}',fontsize = 20)
+    ax["B"].set_ylabel(f'{Y2axis}',fontsize = 20)
+    ax["C"].set_ylabel(f'{Y2axis}',fontsize = 20)
+
+    ax["A"].set_title("State Vector's Components's Time Series", fontsize = 22)
+    ax["C"].set_title("Phase Space Curve", fontsize = 22)
+
+    plt.tight_layout()
+
+    if save:
+        plt.savefig(f"figs/2D/TimeSeries2D_{Y1axis}_{Y2axis}",dpi = 300)
 
     plt.show()
 
@@ -71,7 +79,7 @@ def get_InitGrid_2D(grid,points=7):
 
   return np.array(conds)
 
-def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v",freelim = True, xint = [-0.2,2.2], yint = [-2.2,2.6]):
+def plot_PhaseSpace_2D(FutureData,PastData,Y1axis = "r",Y2axis = "v",freelim = True, xint = [-0.08,2.2], yint = [-2.2,2.6],save = False):
 
     layout = [["A","C"],
               ["B","C"]]
@@ -82,27 +90,36 @@ def plot_PhaseSpace_2D(FutureData,PastData,X1axis = "r",X2axis = "v",freelim = T
       tempo_passado = np.linspace(0,len(PastData[0]),PastData[i].shape[0])
       tempo_futuro = np.linspace(0,len(FutureData[0]),FutureData[i].shape[0])
 
-      ax["A"].plot(-tempo_passado,PastData[i][:,0], label=X1axis,color='pink')
-      ax["A"].plot(tempo_futuro,FutureData[i][:,0], label=X1axis,color='red')
+      ax["A"].plot(-tempo_passado,PastData[i][:,0], label=Y1axis,color='pink')
+      ax["A"].plot(tempo_futuro,FutureData[i][:,0], label=Y1axis,color='red')
 
-      ax["B"].plot(-tempo_passado,PastData[i][:,1], label=X2axis,color='lightgreen')
-      ax["B"].plot(tempo_futuro,FutureData[i][:,1], label=X2axis,color='green')
+      ax["B"].plot(-tempo_passado,PastData[i][:,1], label=Y2axis,color='lightgreen')
+      ax["B"].plot(tempo_futuro,FutureData[i][:,1], label=Y2axis,color='green')
 
-      ax["C"].plot(PastData[i][:,0], PastData[i][:,1], label=f'{X2axis} por {X1axis} passado',color='lightblue')
-      ax["C"].plot(FutureData[i][:,0], FutureData[i][:,1], label=f'{X2axis} por {X1axis} futuro',color='blue')
+      ax["C"].plot(PastData[i][:,0], PastData[i][:,1], label=f'{Y2axis} por {Y1axis} passado',color='lightblue')
+      ax["C"].plot(FutureData[i][:,0], FutureData[i][:,1], label=f'{Y2axis} por {Y1axis} futuro',color='blue')
 
-    ax["A"].set_xlabel('dt(s)')
-    ax["B"].set_xlabel('dt(s)')
-    ax["C"].set_xlabel(X1axis)
+    #ax["A"].set_xlabel('')
+    ax["B"].set_xlabel('Time Step', fontsize = 20)
+    ax["C"].set_xlabel(Y1axis, fontsize = 20)
 
-    ax["A"].set_ylabel(X1axis)
-    ax["B"].set_ylabel(X2axis)
-    ax["C"].set_ylabel(X2axis)
+    ax["A"].set_ylabel(Y1axis,fontsize = 20)
+    ax["B"].set_ylabel(Y2axis,fontsize = 20)
+    ax["C"].set_ylabel(Y2axis,fontsize = 20)
     #plt.legend()
 
     if not freelim:
       ax["C"].set_xlim(*xint)  
       ax["C"].set_ylim(*yint)
+
+    ax["A"].set_title("Time Series from All Initial Conditions", fontsize = 22)
+    ax["C"].set_title("Phase Portrait from Past to Future", fontsize = 22)
+
+
+    plt.tight_layout()
+
+    if save:
+       plt.savefig(f"figs/2D/PhasePortrait_{len(FutureData)}InitConds", dpi = 300)
 
     plt.show()
 

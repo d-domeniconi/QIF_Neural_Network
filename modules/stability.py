@@ -38,7 +38,7 @@ def achar_raiz(func,intervalo_chute,delta,param):
 
   return np.array(raizes)
 
-def bif_eta_linha(func,param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
+def bif_eta_linha(func,param,precis=0.001,res=4000,int_chute=[0.001,1.8]):
   etas = np.linspace(param[1]-abs(param[1]),param[1]+9*abs(param[1]),res)
   dados = []
 
@@ -55,21 +55,33 @@ def bif_eta_linha(func,param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
 
   return dados
 
-def plot_bifurcation(BifData,BifType):
+def plot_bifurcation(BifData,BifType,save=False):
 
     fig, ax = plt.subplots(1,2, figsize = (16,4))
 
-    ax[0].plot(BifData[:,0], BifData[:,1],'-', markersize = 1)
-    ax[1].plot(BifData[:,0], BifData[:,2],'-', markersize = 1)
+    ax[0].plot(BifData[:,0], BifData[:,1],'-', markersize = 1,color = 'lightgreen')
+    ax[1].plot(BifData[:,0], BifData[:,2],'-', markersize = 1,color = 'pink')
 
-    ax[0].plot(BifData[:,0], BifData[:,1],'o', markersize = 1)
-    ax[1].plot(BifData[:,0], BifData[:,2],'o', markersize = 1)
+    ax[0].plot(BifData[:,0], BifData[:,1],'o', markersize = 1,color = 'green')
+    ax[1].plot(BifData[:,0], BifData[:,2],'o', markersize = 1,color = 'red')
 
-    ax[0].set_xlabel(f'{BifType}')
-    ax[0].set_ylabel('r / raiz de delta')
+    if BifType == "eta":
+        ax[0].set_xlabel(r"$\overline{\eta}/\Delta$",fontsize = 20)
+        ax[1].set_xlabel(r"$\overline{\eta}/\Delta$",fontsize = 20)
+    elif BifType == "J":
+        ax[0].set_xlabel(r"$J\Delta^{-\frac{1}{2}}$",fontsize = 20)
+        ax[1].set_xlabel(r"$J\Delta^{-\frac{1}{2}}$",fontsize = 20)
 
-    ax[1].set_xlabel(f'{BifType}')
-    ax[1].set_ylabel('v / raiz de delta')
+    ax[0].set_ylabel(r"$r\Delta^{-\frac{1}{2}}$",fontsize = 20)
+    ax[1].set_ylabel(r"$\nu\Delta^{-\frac{1}{2}}$",fontsize = 20)
+
+    plt.tight_layout()
+
+    if save:
+        plt.savefig(f'figs/2D/SaddleNode_{BifType}.png',dpi=300)
+
+    ax[0].set_title("Firing Rate Bifurcation", fontsize=22)
+    ax[1].set_title("Membrane Potential Bifurcation", fontsize=22)
 
     plt.show()
 
@@ -92,7 +104,7 @@ def bif_J_linha(func,param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
 
   return dados
 
-def eta_por_jota(param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
+def eta_por_jota(param,precis=0.001,res=6000,int_chute=[0.001,1.8]):
   dados = []
   jotas = np.linspace(param[0]-14.9,param[0]+7,res)
 
@@ -117,18 +129,24 @@ def eta_por_jota(param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
 
   return dados
 
-def plot_PhaseDiagram(PDdata):
+def plot_PhaseDiagram(PDdata,save=False):
 
-    fig = plt.figure()
+    fig = plt.figure(figsize=(8,6))
 
-    plt.plot(PDdata[:,1], PDdata[:,0],'-', markersize = 1)
-    plt.plot(PDdata[:,1], PDdata[:,0],'o', markersize = 1)
+    plt.plot(PDdata[:,1], PDdata[:,0],'-', markersize = 1, color='lightblue')
+    plt.plot(PDdata[:,1], PDdata[:,0],'o', markersize = 0.5, color='blue')
 
-    plt.ylabel('J / delta^1/2')
-    plt.xlabel('eta / delta')
+    plt.ylabel(r"$J\Delta^{-\frac{1}{2}}$",fontsize = 20)
+    plt.xlabel(r"$\overline{\eta}/\Delta$",fontsize = 20)
 
     plt.xlim(-12.2,0)
     plt.ylim(0,22)
+
+    plt.title(r"Phase Diagram for Constant $I^{ext}$", fontsize = 22)
+    plt.tight_layout()
+
+    if save:
+        plt.savefig("figs/2D/PhaseDiagram_ConstCurrent",dpi = 300)
 
     plt.show()
 
