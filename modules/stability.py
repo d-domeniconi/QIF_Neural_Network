@@ -147,7 +147,7 @@ def achar_raiz(func,intervalo_chute,delta,param):
 
   return np.array(raizes)
 
-def bif_eta_linha(func,param,precis=0.001,res=4000,int_chute=[0.001,1.8]):
+def bif_eta_linha(func,param,precis=0.001,res=8000,int_chute=[0.001,1.8]):
   """
   Bifurcation diagram of the equilibria as the mean drive η' is varied.
 
@@ -248,7 +248,7 @@ def plot_bifurcation(BifData,BifType,save=False):
 
     return None
 
-def bif_J_linha(func,param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
+def bif_J_linha(func,param,precis=0.001,res=8000,int_chute=[0.001,1.8]):
   """
   Bifurcation diagram of the equilibria as the coupling J' is varied.
 
@@ -292,7 +292,7 @@ def bif_J_linha(func,param,precis=0.001,res=1000,int_chute=[0.001,1.8]):
 
   return dados
 
-def eta_por_jota(param,precis=0.001,res=6000,int_chute=[0.001,1.8]):
+def eta_por_jota(param,precis=0.001,res=8000,int_chute=[0.001,1.8]):
   """
   Saddle-node curves of the (η', J') phase diagram at fixed current I'.
 
