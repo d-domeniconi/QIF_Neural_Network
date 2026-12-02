@@ -270,4 +270,4 @@ All functions have docstrings (`help(function)`). Names are partly in Portuguese
 
 Denis Domeniconi Caprioti
 
-License: not yet specified — add a `LICENSE` file before publishing.
+License: MIT.
